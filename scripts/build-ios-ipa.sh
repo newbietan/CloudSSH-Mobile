@@ -62,7 +62,7 @@ span="$app/Frameworks/libswiftCompatibilitySpan.dylib"
 [[ ! -L "$span" ]] || fail 'symlinked Swift runtime'
 if grep -Fq '@rpath/libswiftCompatibilitySpan.dylib ' <<< "$links"; then
   [[ -f "$span" ]] || fail 'Swift compatibility runtime was not embedded'
-  xcrun lipo -verify_arch arm64 "$span"
+  xcrun lipo "$span" -verify_arch arm64 || fail 'Swift runtime is missing arm64'
   span_info="$(xcrun vtool -arch arm64 -show-build "$span")"
   printf '%s\n' "$span_info"
   [[ "$(awk '$1=="platform" {print $2}' <<< "$span_info")" == IOS ]] || fail 'Swift runtime is not for iOS devices'
