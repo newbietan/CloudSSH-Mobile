@@ -1,0 +1,3 @@
+#include "Development.xcconfig"
+// Developers may set DEVELOPMENT_TEAM in this ignored file; Release never includes it.
+#include? "LocalSigning.xcconfig"

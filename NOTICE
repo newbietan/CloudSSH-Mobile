@@ -1,0 +1,8 @@
+CloudSSH Mobile
+Copyright 2026 TanXin (@newbietan)
+
+Part of CloudSSH, originally created and architected by TanXin (@newbietan).
+Original project: https://github.com/newbietan/CloudSSH
+
+Distributed iOS packages include the license and notice texts of their
+Swift Package Manager dependencies under CloudSSH-Licenses in the app bundle.

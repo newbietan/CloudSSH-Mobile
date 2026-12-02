@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="CloudSSH">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102939"/>
+      <stop offset="0.53" stop-color="#10192f"/>
+      <stop offset="1" stop-color="#221d4d"/>
+    </linearGradient>
+    <radialGradient id="teal" cx="236" cy="214" r="618" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3acac8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#3acac8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet" cx="852" cy="834" r="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8969fd" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#8969fd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloud" x1="238" y1="346" x2="786" y2="697" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#46e0d5"/>
+      <stop offset="0.5" stop-color="#66b8f5"/>
+      <stop offset="1" stop-color="#9274fa"/>
+    </linearGradient>
+  </defs>
+  <!-- Keep the canvas opaque and square. iOS applies its own icon mask. -->
+  <rect width="1024" height="1024" fill="url(#background)"/>
+  <rect width="1024" height="1024" fill="url(#teal)"/>
+  <rect width="1024" height="1024" fill="url(#violet)"/>
+  <path d="M287 685c-75 0-137-61-137-136 0-73 57-132 130-136 32-79 109-131 199-131 77 0 147 42 184 105 16-7 34-10 52-10 73 0 132 59 132 131 15 18 24 42 24 67 0 61-49 110-110 110H287Z"
+        transform="translate(0 12)" fill="#070d21" opacity="0.45"/>
+  <path d="M287 685c-75 0-137-61-137-136 0-73 57-132 130-136 32-79 109-131 199-131 77 0 147 42 184 105 16-7 34-10 52-10 73 0 132 59 132 131 15 18 24 42 24 67 0 61-49 110-110 110H287Z"
+        fill="url(#cloud)"/>
+  <path d="m370 472 76 60-76 60m137 0h140" fill="none" stroke="#10243b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

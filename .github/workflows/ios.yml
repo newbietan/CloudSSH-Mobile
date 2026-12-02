@@ -1,0 +1,153 @@
+name: iOS CI and Beta drafts
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['ios-v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check revision and build tools
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "${GITHUB_SHA}^{commit}")"
+          git log -1 --format='Source: %H'
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag ]]; then
+            git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          fi
+          xcode_version=$(xcodebuild -version)
+          printf '%s\n' "$xcode_version"
+          test "$xcode_version" = $'Xcode 26.6\nBuild version 17F113'
+          swift --version
+          cmp Package.resolved iOS/CloudSSHMobile.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+      - name: Test the release tools and Swift package
+        shell: bash
+        run: |
+          bash -n scripts/build-ios-ipa.sh
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          swift run --only-use-versions-from-resolved-file MobileChecks
+      - name: Ensure the Metal toolchain for SwiftTerm
+        shell: bash
+        run: |
+          if ! xcrun --sdk iphoneos metal --version; then
+            xcodebuild -downloadComponent MetalToolchain
+            xcrun --sdk iphoneos metal --version
+          fi
+      - name: Build and verify the unsigned IPA
+        id: package
+        shell: bash
+        env:
+          # Scope plugin trust to this one archive command on a runner without release credentials.
+          CLOUDSSH_CI_TRUST_LOCKED_PLUGINS: '1'
+        run: |
+          dir="$RUNNER_TEMP/cloudssh-ios"
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag ]]; then
+            export IOS_RELEASE_TAG="$GITHUB_REF_NAME"
+          fi
+          scripts/build-ios-ipa.sh "$dir"
+          shopt -s nullglob
+          ipas=("$dir"/CloudSSH-iOS-*-unsigned.ipa)
+          test "${#ipas[@]}" -eq 1
+          name="${ipas[0]##*/}"
+          version="${name#CloudSSH-iOS-}"
+          version="${version%-unsigned.ipa}"
+          tag="ios-v$version"
+          python3 scripts/ios_release.py generate "$GITHUB_REPOSITORY" "$tag" "$dir"
+          python3 scripts/ios_release.py verify "$GITHUB_REPOSITORY" "$tag" "$dir"
+          git diff --exit-code -- Package.resolved ':(glob)iOS/**/Package.resolved'
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+          if [[ -n "${IOS_RELEASE_TAG:-}" ]]; then
+            test "$tag" = "$IOS_RELEASE_TAG"
+            source_commit="$(git rev-parse HEAD)"
+            {
+              test -s "docs/releases/$tag.md"
+              cat "docs/releases/$tag.md"
+              printf '\n### 构建溯源\n\n'
+              printf -- '- 源码提交：[`%s`](https://github.com/%s/commit/%s)\n' "$source_commit" "$GITHUB_REPOSITORY" "$source_commit"
+              printf -- '- 工具链：%s\n' "$(xcodebuild -version | paste -sd ' ' -)"
+              printf -- '- [构建日志](https://github.com/%s/actions/runs/%s/attempts/%s)\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            } > "$dir/release-notes.md"
+          fi
+      - name: Upload the candidate for testing
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cloudssh-ios-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cloudssh-ios/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  draft:
+    if: >-
+      github.repository == 'newbietan/CloudSSH-Mobile' && github.event_name == 'push'
+      && github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/ios-v')
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download the exact artifact from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/cloudssh-ios
+      - name: Verify attachments and create a draft (never publish)
+        shell: bash
+        working-directory: ${{ runner.temp }}/cloudssh-ios
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$tag" = "ios-v$VERSION"
+          ipa="CloudSSH-iOS-$VERSION-unsigned.ipa"
+          shopt -s nullglob dotglob
+          files=(*)
+          test "${#files[@]}" -eq 4
+          for file in "$ipa" SHA256SUMS.txt cloudssh-altstore.json release-notes.md; do
+            test -f "$file" && test ! -L "$file" && test -s "$file" || exit 1
+          done
+          sha="$(sha256sum "$ipa")"
+          sha="${sha%% *}"
+          printf '%s  %s\n' "$sha" "$ipa" | cmp - SHA256SUMS.txt
+          jq -e --arg v "$VERSION" --arg sha "$sha" --argjson size "$(stat -c '%s' "$ipa")" \
+            --arg url "https://github.com/$GH_REPO/releases/download/$tag/$ipa" \
+            '(.apps | length == 1) and (.apps[0].versions | length == 1)
+             and (.apps[0].versions[0] | .version == $v and .sha256 == $sha and .size == $size and .downloadURL == $url)' \
+            cloudssh-altstore.json >/dev/null
+
+          # The authenticated list includes drafts. Fail closed on API errors or any existing release.
+          existing="$(gh api --paginate 'repos/{owner}/{repo}/releases?per_page=100' |
+            jq -sr --arg tag "$tag" 'any(.[] | .[]; .tag_name == $tag)')"
+          if [[ "$existing" != false ]]; then
+            echo "A draft or public release already exists for $tag; refusing to replace it." >&2
+            exit 1
+          fi
+          gh release create "$tag" --verify-tag --draft --title "CloudSSH iOS $VERSION Beta · 开发预览" \
+            --notes-file release-notes.md "$ipa" cloudssh-altstore.json SHA256SUMS.txt

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="tile" x1="3" y1="0" x2="78" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16384A"/>
+      <stop offset=".55" stop-color="#142039"/>
+      <stop offset="1" stop-color="#30245F"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="17" y1="27" x2="62" y2="55" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#46E0D5"/>
+      <stop offset=".50" stop-color="#66B8F5"/>
+      <stop offset="1" stop-color="#9274FA"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="78" height="78" rx="20" fill="url(#tile)" stroke="#7B92D5" stroke-opacity=".42"/>
+  <path d="M23 56a10 10 0 0 1-1.2-19.9 16.5 16.5 0 0 1 30.1-3.3 11.1 11.1 0 0 1 14.6 10.6A8 8 0 0 1 60 56H23Z" fill="url(#cloud)"/>
+  <path d="m29 39 6 4.8-6 4.8m11 0h11" fill="none" stroke="#10243B" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
