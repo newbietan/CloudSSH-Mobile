@@ -1,0 +1,686 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "mcp.accessDetails": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Use a Cloudflare Access service token allowed by the instance policy. The secret is stored with your CloudSSH account." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请使用实例 Access 策略允许的服务令牌。密钥会保存在 CloudSSH 账号中。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "請使用執行個體 Access 政策允許的服務權杖。金鑰會儲存在 CloudSSH 帳號中。" } }
+      }
+    },
+    "mcp.accessSaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloudflare Access credentials saved." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已保存 Cloudflare Access 凭据。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已儲存 Cloudflare Access 憑證。" } }
+      }
+    },
+    "mcp.clientID": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Access Client ID" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Access 客户端 ID" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "Access 用戶端 ID" } }
+      }
+    },
+    "mcp.clientSecret": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Access Client Secret" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Access 客户端密钥" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "Access 用戶端金鑰" } }
+      }
+    },
+    "mcp.editAccess": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloudflare Access Credentials" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Cloudflare Access 凭据" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "Cloudflare Access 憑證" } }
+      }
+    },
+    "mcp.editGrants": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Edit Server Permissions" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "编辑服务器权限" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "編輯伺服器權限" } }
+      }
+    },
+    "mcp.grantDetails": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Choose what MCP clients can do on this server. Turn off all permissions to remove the grant." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选择 MCP 客户端可在此服务器进行的操作。关闭所有选项即可撤销授权。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "選擇 MCP 用戶端可在此伺服器進行的操作。關閉所有選項即可撤銷授權。" } }
+      }
+    },
+    "mcp.initialize": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Set Up MCP" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "配置 MCP" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "設定 MCP" } }
+      }
+    },
+    "mcp.noServers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No matching cloud servers." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没有匹配的云端服务器。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "沒有符合的雲端伺服器。" } }
+      }
+    },
+    "mcp.permissionsSaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Server permissions saved." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已保存服务器权限。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已儲存伺服器權限。" } }
+      }
+    },
+    "mcp.saveUnconfirmed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not confirm the update. Check the current configuration before trying again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法确认更新结果。请先查看当前配置再重试。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法確認更新結果。請先查看目前設定再重試。" } }
+      }
+    },
+    "mcp.copyConfiguration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy MCP configuration" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "复制 MCP 配置" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "複製 MCP 設定" } }
+      }
+    },
+    "mcp.rotateKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Rotate MCP key" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "轮换 MCP 密钥" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "輪換 MCP 金鑰" } }
+      }
+    },
+    "mcp.rotatePrompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The current key will stop working. Copy the new configuration to update each MCP client." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "当前密钥会失效。请复制新配置并更新各 MCP 客户端。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "目前的金鑰會失效。請複製新設定並更新各 MCP 用戶端。" } }
+      }
+    },
+    "mcp.configurationCopied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copied to this device. The clipboard copy expires in 5 minutes." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已复制到此设备，剪贴板内容将在 5 分钟后过期。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已複製至此裝置，剪貼簿內容將在 5 分鐘後到期。" } }
+      }
+    },
+    "mcp.keyRotated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "MCP key rotated. Copy the updated configuration to reconnect your clients." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已轮换 MCP 密钥。请复制更新后的配置，让客户端重新连接。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已輪換 MCP 金鑰。請複製更新後的設定，讓用戶端重新連線。" } }
+      }
+    },
+    "mcp.configurationChanged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "MCP configuration changed. Review the current configuration and try again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "MCP 配置已变更。请查看当前配置后重试。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "MCP 設定已變更。請查看目前設定後重試。" } }
+      }
+    },
+    "mcp.copyFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not copy the MCP configuration." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法复制 MCP 配置。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法複製 MCP 設定。" } }
+      }
+    },
+    "mcp.rotationUnconfirmed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not confirm key rotation. Check the current configuration before trying again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法确认密钥轮换结果。请先查看当前配置再重试。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法確認金鑰輪換結果。請先查看目前設定再重試。" } }
+      }
+    },
+    "mcp.working": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Updating…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在处理…" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "正在處理…" } }
+      }
+    },
+    "Server #%lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Server #%lld" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "服务器 #%lld" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "伺服器 #%lld" } }
+      }
+    },
+    "mcp.accessCredentials": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloudflare Access credentials are configured." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已配置 Cloudflare Access 凭据。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已設定 Cloudflare Access 憑證。" } }
+      }
+    },
+    "mcp.activity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Activity" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "活动记录" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "活動記錄" } }
+      }
+    },
+    "mcp.configured": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "MCP configured" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已配置 MCP" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已設定 MCP" } }
+      }
+    },
+    "mcp.legacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A legacy configuration exists. Update it in CloudSSH." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "检测到旧版配置，请在 CloudSSH 中更新。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "偵測到舊版設定，請在 CloudSSH 中更新。" } }
+      }
+    },
+    "mcp.noActivity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No recent activity." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "最近没有活动。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "最近沒有活動。" } }
+      }
+    },
+    "mcp.noGrants": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No servers have access." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "尚未授权服务器。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "尚未授權伺服器。" } }
+      }
+    },
+    "mcp.notConfigured": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "MCP is not configured." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "尚未配置 MCP。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "尚未設定 MCP。" } }
+      }
+    },
+    "mcp.permissions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Server permissions" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "服务器权限" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "伺服器權限" } }
+      }
+    },
+    "mcp.scope.context": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Terminal context" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "终端上下文" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "終端上下文" } }
+      }
+    },
+    "mcp.scope.exec": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Execute commands" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "执行命令" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "執行指令" } }
+      }
+    },
+    "mcp.scope.read": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Read" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "读取" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "讀取" } }
+      }
+    },
+    "mcp.scope.write": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Write" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "写入" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "寫入" } }
+      }
+    },
+    "mcp.status.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Error" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "出错" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "發生錯誤" } }
+      }
+    },
+    "mcp.status.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Failed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "失败" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "失敗" } }
+      }
+    },
+    "mcp.status.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Running" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "运行中" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "執行中" } }
+      }
+    },
+    "mcp.status.success": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Succeeded" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "成功" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "成功" } }
+      }
+    },
+    "mcp.status.unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Result unknown" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "结果未知" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "結果未知" } }
+      }
+    },
+    "mcp.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "External MCP" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "外部 MCP" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "外部 MCP" } }
+      }
+    },
+    "service.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Loading…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在加载…" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "正在載入…" } }
+      }
+    },
+    "service.openWeb": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open CloudSSH in browser" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在浏览器中打开 CloudSSH" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "在瀏覽器中開啟 CloudSSH" } }
+      }
+    },
+    "share.audit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Share audit" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "分享审计" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "分享審計" } }
+      }
+    },
+    "share.auditPurged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Audit cleared" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "审计已清理" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "審計已清除" } }
+      }
+    },
+    "share.autoPurged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Audit cleared automatically" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "审计已自动清理" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "審計已自動清除" } }
+      }
+    },
+    "share.cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cancelled" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已取消" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已取消" } }
+      }
+    },
+    "share.created": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Created" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "创建于" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "建立於" } }
+      }
+    },
+    "share.event.session.closed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "SSH session disconnected" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "SSH 会话已断开" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "SSH 會話已斷開" } }
+      }
+    },
+    "share.event.session.connecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Starting SSH connection" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "开始建立 SSH 连接" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "開始建立 SSH 連線" } }
+      }
+    },
+    "share.event.session.connection_failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "SSH connection failed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "SSH 连接失败" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "SSH 連線失敗" } }
+      }
+    },
+    "share.event.session.detached": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connection lost, session held" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接中断，会话保持中" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "連線中斷，會話保持中" } }
+      }
+    },
+    "share.event.session.resumed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Session resumed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "会话已恢复" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "會話已恢復" } }
+      }
+    },
+    "share.event.session.started": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "SSH shell ready, recording started" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "SSH Shell 已就绪，开始记录" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "SSH Shell 已就緒，開始記錄" } }
+      }
+    },
+    "share.event.share.claimed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Share claimed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "分享授权已领取" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "分享授權已領取" } }
+      }
+    },
+    "share.event.share.closed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Share closed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "分享已关闭" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "分享已關閉" } }
+      }
+    },
+    "share.event.share.expired": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Share expired" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "分享已过期" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "分享已過期" } }
+      }
+    },
+    "share.event.share.resume_denied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Resume request denied" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "恢复请求被拒绝" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "恢復請求遭拒" } }
+      }
+    },
+    "share.event.share.revoked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Share revoked" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "分享已撤销" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "分享已撤銷" } }
+      }
+    },
+    "share.events": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Audit events" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "审计事件" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "審計事件" } }
+      }
+    },
+    "share.failure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Failed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "失败" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "失敗" } }
+      }
+    },
+    "share.linkExpiry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Link expires" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "链接到期" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "連結到期" } }
+      }
+    },
+    "share.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Next page" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "下一页" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "下一頁" } }
+      }
+    },
+    "share.noEvents": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No audit events on this page." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "本页没有审计事件。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "本頁沒有審計事件。" } }
+      }
+    },
+    "share.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This server has no SSH shares." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "此服务器暂无 SSH 分享。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "此伺服器目前沒有 SSH 分享。" } }
+      }
+    },
+    "share.previous": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Previous page" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上一页" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "上一頁" } }
+      }
+    },
+    "share.requested": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Requested" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已请求" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已請求" } }
+      }
+    },
+    "share.status.active": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Active" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "使用中" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "使用中" } }
+      }
+    },
+    "share.status.claimed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Claimed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已领取" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已領取" } }
+      }
+    },
+    "share.status.closed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Closed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已关闭" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已關閉" } }
+      }
+    },
+    "share.status.expired": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Expired" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已过期" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已過期" } }
+      }
+    },
+    "share.status.revoked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Revoked" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已撤销" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已撤銷" } }
+      }
+    },
+    "share.status.unused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Unused" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未领取" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "未領取" } }
+      }
+    },
+    "share.success": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Succeeded" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "成功" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "成功" } }
+      }
+    },
+    "share.terminalOutput": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Terminal output" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "终端输出" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "終端輸出" } }
+      }
+    },
+    "share.new": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New SSH Share" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新建 SSH 分享" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "新增 SSH 分享" } }
+      }
+    },
+    "share.create": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Create One-Time Link" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "创建一次性链接" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "建立一次性連結" } }
+      }
+    },
+    "share.createFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "CloudSSH could not confirm creation. Check the share list before creating another link." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未能确认创建结果。创建新链接前请先检查分享列表。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法確認建立結果。建立新連結前請先檢查分享清單。" } }
+      }
+    },
+    "share.duration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Maximum Session Time" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "最长会话时长" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "最長工作階段時間" } }
+      }
+    },
+    "share.retention": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Audit Retention" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "审计保留" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "稽核保留" } }
+      }
+    },
+    "share.send": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Share Link" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "分享链接" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "分享連結" } }
+      }
+    },
+    "share.oneTimeHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The link is available here until you close this sheet. The recipient can use it once." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "此处会保留链接，直到关闭此页面。接收者只能使用一次。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "關閉此頁面前可在這裡取用連結。接收者僅可使用一次。" } }
+      }
+    },
+    "share.revoke": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Revoke Share" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "撤销分享" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "撤銷分享" } }
+      }
+    },
+    "share.revokeConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Revoke this link and end any active session?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "要撤销链接并结束进行中的会话吗？" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "要撤銷連結並結束進行中的工作階段嗎？" } }
+      }
+    },
+    "share.purge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Clear Audit Content" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "清除审计内容" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "清除稽核內容" } }
+      }
+    },
+    "share.purgeConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Permanently clear the recorded terminal and file activity for this share?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "要永久清除此分享记录的终端和文件操作吗？" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "要永久清除此分享記錄的終端機和檔案操作嗎？" } }
+      }
+    },
+    "share.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "SSH shares" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "SSH 分享" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "SSH 分享" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

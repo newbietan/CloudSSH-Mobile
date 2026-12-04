@@ -2,11 +2,12 @@ import Foundation
 import NIOCore
 
 public actor DirectSFTPClient {
-    public static let maximumDownloadBytes: UInt64 = 100 * 1024 * 1024
+    public static let maximumDownloadBytes: UInt64 = 500 * 1024 * 1024
     private static let pageLimit = 2_000
     private static let listingBudget = 2 * 1024 * 1024
-    private static let readChunk = 32 * 1024
-    private let transfer: SFTPTransport
+    static let transferChunk = 32 * 1024
+    static let transferTimeout: Duration = .seconds(3_600)
+    let transfer: SFTPTransport
     private var busy = false
 
     init(transport: SFTPTransport) { transfer = transport }
@@ -16,55 +17,67 @@ public actor DirectSFTPClient {
     deinit { transfer.close() }
 
     public func homeDirectory() async throws -> SFTPPath {
-        try await operation {
-            var argument = ByteBuffer()
-            argument.writeSFTPText(".")
-            var response = try await transfer.exchange(.realpath, fields: argument)
-            guard let names = try response.readNames(maximum: 1), names.count == 1,
-                  let path = try? SFTPPath(names[0].0) else { throw DirectSFTPError.invalidResponse }
-            return path
-        }
+        try await operation { try await resolvePath(".") }
     }
 
     public func stat(_ path: SFTPPath) async throws -> SFTPFileInfo {
         try await operation { try await readInfo(for: path) }
     }
 
+    /// Metadata for the directory entry itself, including an unresolved symbolic link.
+    public func entryInfo(_ path: SFTPPath) async throws -> SFTPFileInfo {
+        try await operation { try await readInfo(for: path, followLinks: false) }
+    }
+
     public func list(_ path: SFTPPath) async throws -> SFTPDirectory {
-        try await operation {
-            var argument = ByteBuffer()
-            argument.writeSFTPText(path.value)
-            var reply = try await transfer.exchange(.opendir, fields: argument)
-            let handle = try reply.readHandle()
-            return try await withHandle(handle) { handleField in
-                var entries: [SFTPDirectoryEntry] = []
-                var seen = Set<SFTPPath>()
-                var bytes = 0
-                var emptyBatches = 0
-                let deadline = ContinuousClock.now + .seconds(45)
-                for _ in 0..<128 {
-                    guard ContinuousClock.now < deadline else { throw DirectSFTPError.timedOut }
-                    var result = try await transfer.exchange(.readdir, fields: handleField)
-                    guard let names = try result.readNames(allowEOF: true) else {
-                        return SFTPDirectory(path: path, entries: entries, truncated: false)
-                    }
-                    emptyBatches = names.isEmpty ? emptyBatches + 1 : 0
-                    guard emptyBatches < 3 else { throw DirectSFTPError.invalidResponse }
-                    for (name, info) in names where name != "." && name != ".." {
-                        guard let child = try? path.child(name), !seen.contains(child) else {
-                            throw DirectSFTPError.invalidResponse
-                        }
-                        let weight = child.value.utf8.count + 128
-                        if entries.count == Self.pageLimit || weight > Self.listingBudget - bytes {
-                            return SFTPDirectory(path: path, entries: entries, truncated: true)
-                        }
-                        seen.insert(child)
-                        bytes += weight
-                        entries.append(SFTPDirectoryEntry(path: child, info: info))
-                    }
+        try await operation { try await readDirectory(path) }
+    }
+
+    func resolvePath(_ path: String) async throws -> SFTPPath {
+        var argument = ByteBuffer()
+        argument.writeSFTPText(path)
+        var response = try await transfer.exchange(.realpath, fields: argument)
+        guard let names = try response.readNames(maximum: 1), names.count == 1,
+              let path = try? SFTPPath(names[0].0) else { throw DirectSFTPError.invalidResponse }
+        return path
+    }
+
+    func readDirectory(_ path: SFTPPath, beforeRequest: () throws -> Void = {}) async throws -> SFTPDirectory {
+        try beforeRequest()
+        try beforeRequest() // Reserve the handle's CLOSE.
+        var argument = ByteBuffer()
+        argument.writeSFTPText(path.value)
+        var reply = try await transfer.exchange(.opendir, fields: argument)
+        let handle = try reply.readHandle()
+        return try await withHandle(handle) { handleField in
+            var entries: [SFTPDirectoryEntry] = []
+            var seen = Set<SFTPPath>()
+            var bytes = 0
+            var emptyBatches = 0
+            let deadline = ContinuousClock.now + .seconds(45)
+            for _ in 0..<128 {
+                guard ContinuousClock.now < deadline else { throw DirectSFTPError.timedOut }
+                try beforeRequest()
+                var result = try await transfer.exchange(.readdir, fields: handleField)
+                guard let names = try result.readNames(allowEOF: true) else {
+                    return SFTPDirectory(path: path, entries: entries, truncated: false)
                 }
-                return SFTPDirectory(path: path, entries: entries, truncated: true)
+                emptyBatches = names.isEmpty ? emptyBatches + 1 : 0
+                guard emptyBatches < 3 else { throw DirectSFTPError.invalidResponse }
+                for (name, info) in names where name != "." && name != ".." {
+                    guard let child = try? path.child(name), !seen.contains(child) else {
+                        throw DirectSFTPError.invalidResponse
+                    }
+                    let weight = child.value.utf8.count + 128
+                    if entries.count == Self.pageLimit || weight > Self.listingBudget - bytes {
+                        return SFTPDirectory(path: path, entries: entries, truncated: true)
+                    }
+                    seen.insert(child)
+                    bytes += weight
+                    entries.append(SFTPDirectoryEntry(path: child, info: info))
+                }
             }
+            return SFTPDirectory(path: path, entries: entries, truncated: true)
         }
     }
 
@@ -79,12 +92,7 @@ public actor DirectSFTPClient {
             let initial = try await readInfo(for: path)
             guard initial.kind == .regular else { throw DirectSFTPError.unsupportedFile }
             if let size = initial.size, size > limit { throw DirectSFTPError.tooLarge }
-            var argument = ByteBuffer()
-            argument.writeSFTPText(path.value)
-            argument.writeInteger(UInt32(1)) // SSH_FXF_READ only
-            argument.writeInteger(UInt32(0)) // no attributes
-            var reply = try await transfer.exchange(.open, fields: argument)
-            let handle = try reply.readHandle()
+            let handle = try await openFile(path, flags: .read)
             var location: SFTPDownloadLocation?
             do {
                 let count: UInt64 = try await withHandle(handle) { handleField in
@@ -124,16 +132,12 @@ public actor DirectSFTPClient {
         var lastReported: UInt64 = 0
         await progress(.init(receivedBytes: 0, totalBytes: expected))
         let clock = ContinuousClock()
-        let deadline = clock.now + .seconds(600)
+        let deadline = clock.now + Self.transferTimeout
         while clock.now < deadline {
             let cap = min(maximumBytes, expected ?? maximumBytes)
             // At the cap a one-byte request distinguishes exactly full (EOF) from extra data.
-            let requested = Int(max(1, min(UInt64(Self.readChunk), cap - count)))
-            var argument = handleField
-            argument.writeInteger(count)
-            argument.writeInteger(UInt32(requested))
-            var reply = try await transfer.exchange(.read, fields: argument)
-            guard let bytes = try reply.readData(requested: requested) else {
+            let requested = Int(max(1, min(UInt64(Self.transferChunk), cap - count)))
+            guard let bytes = try await readChunk(handleField, offset: count, length: requested) else {
                 if let expected, count != expected { throw DirectSFTPError.fileChanged }
                 do { try output.close() } catch { throw DirectSFTPError.localIO }
                 outputOpen = false
@@ -153,12 +157,12 @@ public actor DirectSFTPClient {
         throw DirectSFTPError.timedOut
     }
 
-    private func readOpenFileInfo(_ handleField: ByteBuffer) async throws -> SFTPFileInfo {
+    func readOpenFileInfo(_ handleField: ByteBuffer) async throws -> SFTPFileInfo {
         var reply = try await transfer.exchange(.fstat, fields: handleField)
         return try reply.readInfo()
     }
 
-    private static func checkUnchanged(_ before: SFTPFileInfo, _ after: SFTPFileInfo) throws {
+    static func checkUnchanged(_ before: SFTPFileInfo, _ after: SFTPFileInfo) throws {
         guard before.kind == after.kind else { throw DirectSFTPError.fileChanged }
         if let before = before.size, let after = after.size, before != after { throw DirectSFTPError.fileChanged }
         if let before = before.modifiedAtSeconds, let after = after.modifiedAtSeconds, before != after {
@@ -166,14 +170,14 @@ public actor DirectSFTPClient {
         }
     }
 
-    private func readInfo(for path: SFTPPath) async throws -> SFTPFileInfo {
+    func readInfo(for path: SFTPPath, followLinks: Bool = true) async throws -> SFTPFileInfo {
         var argument = ByteBuffer()
         argument.writeSFTPText(path.value)
-        var reply = try await transfer.exchange(.stat, fields: argument)
+        var reply = try await transfer.exchange(followLinks ? .stat : .lstat, fields: argument)
         return try reply.readInfo()
     }
 
-    private func withHandle<T>(_ handle: ByteBuffer, work: (ByteBuffer) async throws -> T) async throws -> T {
+    func withHandle<T>(_ handle: ByteBuffer, work: (ByteBuffer) async throws -> T) async throws -> T {
         var field = ByteBuffer()
         field.writeSFTPField(handle)
         let value: T
@@ -194,7 +198,7 @@ public actor DirectSFTPClient {
         return value
     }
 
-    private func operation<T>(_ work: () async throws -> T) async throws -> T {
+    func operation<T>(_ work: () async throws -> T) async throws -> T {
         guard !busy else { throw DirectSFTPError.busy }
         busy = true
         defer { busy = false }

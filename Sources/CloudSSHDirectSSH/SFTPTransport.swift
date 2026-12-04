@@ -14,6 +14,7 @@ final class SFTPTransport: @unchecked Sendable {
     private var release: (() -> Void)?
     private var nextID: UInt32 = 0
     private var inbound = ByteBuffer()
+    private var supportsPOSIXRename = false
     private static let maximumPacket = 256 * 1024
 
     init(loop: any EventLoop) { self.loop = loop }
@@ -72,6 +73,13 @@ final class SFTPTransport: @unchecked Sendable {
     }
 
     func close() { loop.execute { [self] in finish(.closed) } }
+
+    func canReplaceFile() async throws -> Bool {
+        try await loop.submit { [self] in
+            guard phase == .ready else { throw DirectSFTPError.closed }
+            return supportsPOSIXRename
+        }.get()
+    }
 
     func finish(_ error: DirectSFTPError) {
         loop.preconditionInEventLoop()
@@ -140,8 +148,12 @@ final class SFTPTransport: @unchecked Sendable {
                 while message.readableBytes > 0 {
                     extensions += 1
                     guard extensions <= 32 else { throw DirectSFTPError.invalidResponse }
-                    _ = try message.readSFTPField(limit: 256)
-                    _ = try message.readSFTPField(limit: 4096)
+                    let name = try message.readSFTPField(limit: 256)
+                    let version = try message.readSFTPField(limit: 4096)
+                    if name.readableBytesView.elementsEqual("posix-rename@openssh.com".utf8),
+                       version.readableBytesView.elementsEqual("1".utf8) {
+                        supportsPOSIXRename = true
+                    }
                 }
                 phase = .ready
                 clearDeadline()
@@ -150,7 +162,7 @@ final class SFTPTransport: @unchecked Sendable {
                 promise?.succeed(())
             } else {
                 let id: UInt32 = try message.readSFTPInteger()
-                guard let pending, pending.id == id, rawType >= SFTPMessage.status.rawValue else {
+                guard let pending, pending.id == id, (101...105).contains(rawType) else {
                     throw DirectSFTPError.invalidResponse
                 }
                 self.pending = nil

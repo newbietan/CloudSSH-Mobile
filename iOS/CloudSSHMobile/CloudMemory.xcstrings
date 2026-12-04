@@ -1,0 +1,254 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "memory.add": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新增" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "新增" } }
+      }
+    },
+    "memory.addKnowledge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add knowledge" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新增知识备忘" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "新增知識備忘" } }
+      }
+    },
+    "memory.addLog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add work log" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新增工作记录" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "新增工作記錄" } }
+      }
+    },
+    "memory.category": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Category" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "类别" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "類別" } }
+      }
+    },
+    "memory.category.config": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Configuration" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "配置" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "設定" } }
+      }
+    },
+    "memory.category.credential": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Credential" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "凭据" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "憑證" } }
+      }
+    },
+    "memory.category.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Note" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "备注" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "備註" } }
+      }
+    },
+    "memory.category.rule": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Rule" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "规则" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "規則" } }
+      }
+    },
+    "memory.changed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Server memory changed. Review the current record before trying again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "服务器记忆已变更。请查看当前记录后再重试。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "伺服器記憶已變更。請查看目前記錄後再試。" } }
+      }
+    },
+    "memory.credentialValue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New credential value" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新的凭据值" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "新的憑證值" } }
+      }
+    },
+    "memory.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "刪除" } }
+      }
+    },
+    "memory.deletePrompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete this item from server memory?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "从服务器记忆中删除此项目？" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "從伺服器記憶中刪除此項目？" } }
+      }
+    },
+    "memory.editKnowledge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Edit knowledge" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "编辑知识备忘" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "編輯知識備忘" } }
+      }
+    },
+    "memory.editLog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Edit work log" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "编辑工作记录" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "編輯工作記錄" } }
+      }
+    },
+    "memory.emptyCredential": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save an empty credential" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存空凭据值" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "儲存空白憑證值" } }
+      }
+    },
+    "memory.emptyKnowledge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No saved knowledge yet." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "暂无知识备忘。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "目前沒有知識備忘。" } }
+      }
+    },
+    "memory.emptyLogs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No work logs yet." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "暂无工作记录。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "目前沒有工作記錄。" } }
+      }
+    },
+    "memory.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not complete the server memory request." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法完成服务器记忆请求。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法完成伺服器記憶要求。" } }
+      }
+    },
+    "memory.hiddenTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Name hidden" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "名称已隐藏" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "名稱已隱藏" } }
+      }
+    },
+    "memory.hiddenValue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Value hidden" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "内容已隐藏" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "內容已隱藏" } }
+      }
+    },
+    "memory.keyExists": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A knowledge item already uses this name." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已有知识备忘使用此名称。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已有知識備忘使用此名稱。" } }
+      }
+    },
+    "memory.knowledge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Knowledge" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "知识备忘" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "知識備忘" } }
+      }
+    },
+    "memory.knowledgeKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Name" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "名称" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "名稱" } }
+      }
+    },
+    "memory.knowledgeValue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Value" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "内容" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "內容" } }
+      }
+    },
+    "memory.loading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Loading server memory…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在加载服务器记忆…" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "正在載入伺服器記憶…" } }
+      }
+    },
+    "memory.logSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Summary" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "摘要" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "摘要" } }
+      }
+    },
+    "memory.logTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Title" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "标题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "標題" } }
+      }
+    },
+    "memory.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Load more" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "加载更多" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "載入更多" } }
+      }
+    },
+    "memory.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Server memory" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "服务器记忆" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "伺服器記憶" } }
+      }
+    },
+    "memory.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Server memory is unavailable on this CloudSSH instance." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "此 CloudSSH 实例的服务器记忆暂不可用。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "此 CloudSSH 執行個體的伺服器記憶暫時無法使用。" } }
+      }
+    },
+    "memory.workLogs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Work history" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "工作历程" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "工作歷程" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

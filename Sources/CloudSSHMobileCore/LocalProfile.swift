@@ -6,8 +6,9 @@ import Glibc
 #endif
 
 public enum LocalProfileError: Error, Equatable {
-    case invalidName, invalidHost, invalidPort, invalidUsername, invalidFingerprint
+    case invalidName, invalidHost, invalidPort, invalidUsername, invalidFingerprint, invalidTags
     case invalidConfiguration, capacityExceeded, storageUnavailable, trustConflict
+    case invalidJumpRoute, jumpProfileInUse
 }
 
 /// A DNS name or IP literal, never a URL or a host:port pair. Private addresses are
@@ -108,18 +109,24 @@ public struct SSHAddress: Hashable, Sendable, Codable {
 
 public enum LocalSSHAuthentication: String, CaseIterable, Sendable, Codable {
     case password, none
+    case publicKey = "publickey"
+    case keyboardInteractive = "keyboard-interactive"
 }
 
 /// Saved on this device only. Credentials are deliberately not part of this type.
 public struct LocalServerProfile: Identifiable, Equatable, Sendable, Codable {
+    public static let maximumJumpHosts = 3
     public let id: UUID
     public let name: String
     public let address: SSHAddress
     public let username: String
     public let authentication: LocalSSHAuthentication
+    public let jumpServerID: UUID?
+    public let tags: [String]
 
     public init(
-        id: UUID = UUID(), name: String, address: SSHAddress, username: String, authentication: LocalSSHAuthentication
+        id: UUID = UUID(), name: String, address: SSHAddress, username: String,
+        authentication: LocalSSHAuthentication, jumpServerID: UUID? = nil, tags: [String] = []
     ) throws {
         let displayName = name.trimmingCharacters(in: .whitespaces)
         guard (1...160).contains(displayName.utf8.count), Self.isSingleLine(displayName) else {
@@ -129,11 +136,15 @@ public struct LocalServerProfile: Identifiable, Equatable, Sendable, Codable {
         guard (1...1024).contains(username.utf8.count), Self.isSingleLine(username) else {
             throw LocalProfileError.invalidUsername
         }
+        guard jumpServerID != id else { throw LocalProfileError.invalidJumpRoute }
+        let normalizedTags = try Self.normalizedTags(tags)
         self.id = id
         self.name = displayName
         self.address = address
         self.username = username
         self.authentication = authentication
+        self.jumpServerID = jumpServerID
+        self.tags = normalizedTags
     }
 
     public init(from decoder: any Decoder) throws {
@@ -142,8 +153,20 @@ public struct LocalServerProfile: Identifiable, Equatable, Sendable, Codable {
             id: container.decode(UUID.self, forKey: .id), name: container.decode(String.self, forKey: .name),
             address: container.decode(SSHAddress.self, forKey: .address),
             username: container.decode(String.self, forKey: .username),
-            authentication: container.decode(LocalSSHAuthentication.self, forKey: .authentication)
+            authentication: container.decode(LocalSSHAuthentication.self, forKey: .authentication),
+            jumpServerID: container.decodeIfPresent(UUID.self, forKey: .jumpServerID),
+            tags: container.decodeIfPresent([String].self, forKey: .tags) ?? []
         )
+    }
+
+    static func normalizedTags(_ tags: [String]) throws -> [String] {
+        var seen = Set<String>()
+        let uniqueTags = tags.map { $0.split(whereSeparator: \.isWhitespace).joined(separator: " ") }
+            .filter { !$0.isEmpty && seen.insert($0.lowercased()).inserted }
+        guard uniqueTags.count <= 10, uniqueTags.allSatisfy({ $0.utf16.count <= 24 && Self.isSingleLine($0) }) else {
+            throw LocalProfileError.invalidTags
+        }
+        return uniqueTags
     }
 
     private static func isSingleLine(_ value: String) -> Bool {

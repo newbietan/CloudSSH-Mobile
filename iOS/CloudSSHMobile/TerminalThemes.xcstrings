@@ -1,0 +1,358 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "theme.account": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "CloudSSH account" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "CloudSSH 账号" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "CloudSSH 帳號" } }
+      }
+    },
+    "theme.accountFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not load the cloud theme." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法加载云端主题。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法載入雲端主題。" } }
+      }
+    },
+    "theme.activeCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Active in cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端已启用" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "雲端已啟用" } }
+      }
+    },
+    "theme.apply": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apply" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "应用" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "套用" } }
+      }
+    },
+    "theme.builtIn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Built-in themes" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "内置主题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "內建主題" } }
+      }
+    },
+    "theme.cloudChanged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The cloud theme library changed. Review the latest version and try again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端主题库已变更，请查看最新内容后重试。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "雲端主題庫已變更，請查看最新內容後再試。" } }
+      }
+    },
+    "theme.cloudFull": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The cloud library is full. Delete a theme to upload another." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端主题库已满，删除一套后即可上传。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "雲端主題庫已滿，刪除一套後即可上傳。" } }
+      }
+    },
+    "theme.confirmCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Confirm" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "确认" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "確認" } }
+      }
+    },
+    "theme.confirmDelete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete this theme from your CloudSSH account?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "从 CloudSSH 账号删除此主题？" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "從 CloudSSH 帳號刪除此主題？" } }
+      }
+    },
+    "theme.confirmReplace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Replace the cloud theme’s name and terminal colors?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "替换云端主题的名称和终端配色？" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "取代雲端主題的名稱和終端配色？" } }
+      }
+    },
+    "theme.confirmSelect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Set this as the active CloudSSH theme?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "设为 CloudSSH 当前主题？" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "設為 CloudSSH 目前主題？" } }
+      }
+    },
+    "theme.confirmUpload": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Upload and make this theme active in CloudSSH?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上传并设为 CloudSSH 当前主题？" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "上傳並設為 CloudSSH 目前主題？" } }
+      }
+    },
+    "theme.cyberpunk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cyberpunk" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "赛博朋克" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "賽博龐克" } }
+      }
+    },
+    "theme.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete this theme from this device?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "从此设备删除此主题？" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "要從此裝置刪除此主題嗎？" } }
+      }
+    },
+    "theme.deleteCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete from cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "从云端删除" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "從雲端刪除" } }
+      }
+    },
+    "theme.deleteAction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "刪除" } }
+      }
+    },
+    "theme.editor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "CloudSSH Theme Editor" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "CloudSSH 主题编辑器" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "CloudSSH 主題編輯器" } }
+      }
+    },
+    "theme.fileTooLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The theme file exceeds 64 KiB." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "主题文件超过 64 KiB。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "主題檔案超過 64 KiB。" } }
+      }
+    },
+    "theme.full": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The device library holds up to 20 themes. Delete one to import another." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "本机最多可保存 20 套主题。删除一套即可继续导入。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "本機最多可儲存 20 套主題。刪除一套即可繼續匯入。" } }
+      }
+    },
+    "theme.import": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Import Theme V4 JSON" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入 Theme V4 JSON" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯入 Theme V4 JSON" } }
+      }
+    },
+    "theme.importHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Theme V4 imports apply the terminal colors." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Theme V4 导入会应用其中的终端配色。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "Theme V4 匯入會套用終端配色。" } }
+      }
+    },
+    "theme.importUse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Import and apply" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入并应用" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯入並套用" } }
+      }
+    },
+    "theme.importing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Reading theme…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在读取主题…" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "正在讀取主題…" } }
+      }
+    },
+    "theme.invalid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The file could not be read as a Theme V4 JSON document." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法将此文件读取为 Theme V4 JSON。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法將此檔案讀取為 Theme V4 JSON。" } }
+      }
+    },
+    "theme.liquid-glass": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Liquid Glass" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "液态玻璃" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "液態玻璃" } }
+      }
+    },
+    "theme.loadingAccount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Loading account theme…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在加载账号主题…" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "正在載入帳號主題…" } }
+      }
+    },
+    "theme.noAccountTheme": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "There is no active custom theme in this CloudSSH account." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "此 CloudSSH 账号暂无启用的自定义主题。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "此 CloudSSH 帳號目前沒有啟用的自訂主題。" } }
+      }
+    },
+    "theme.onDevice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "On this device" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "此设备上的主题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "此裝置上的主題" } }
+      }
+    },
+    "theme.refreshCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Refresh cloud themes" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "刷新云端主题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "重新整理雲端主題" } }
+      }
+    },
+    "theme.replaceCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Replace with device theme" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "用本机主题替换" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "以本機主題取代" } }
+      }
+    },
+    "theme.restoreDevice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save a copy on this device" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存一份本机副本" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "儲存一份本機副本" } }
+      }
+    },
+    "theme.saveFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not save the theme on this device." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法在此设备保存主题。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法在此裝置儲存主題。" } }
+      }
+    },
+    "theme.selectedText": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Selected text" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选中的文本" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "選取的文字" } }
+      }
+    },
+    "theme.setActiveCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Set as active in cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "设为云端当前主题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "設為雲端目前主題" } }
+      }
+    },
+    "theme.normal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Standard Terminal" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "普通终端" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "一般終端機" } }
+      }
+    },
+    "theme.standard-dark": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Standard Dark" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "标准深色" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "標準深色" } }
+      }
+    },
+    "theme.standard-light": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Standard Light" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "标准浅色" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "標準淺色" } }
+      }
+    },
+    "theme.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Terminal themes" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "终端主题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "終端主題" } }
+      }
+    },
+    "theme.untitled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Untitled theme" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未命名主题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "未命名主題" } }
+      }
+    },
+    "theme.updateFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not confirm the cloud update. Check the latest list before trying again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法确认云端更新结果，请查看最新列表后再试。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法確認雲端更新結果，請查看最新清單後再試。" } }
+      }
+    },
+    "theme.updatingAccount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Updating cloud themes…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在更新云端主题…" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "正在更新雲端主題…" } }
+      }
+    },
+    "theme.uploadCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Upload device theme" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上传本机主题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "上傳本機主題" } }
+      }
+    },
+    "theme.useLocal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Use device theme" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "使用本机主题" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "使用本機主題" } }
+      }
+    },
+    "theme.useThisTerminal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apply to this terminal" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "应用到此终端" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "套用至此終端" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

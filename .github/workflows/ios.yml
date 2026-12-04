@@ -1,4 +1,4 @@
-name: iOS CI and Beta drafts
+name: iOS CI and release drafts
 
 on:
   pull_request:
@@ -40,13 +40,17 @@ jobs:
           printf '%s\n' "$xcode_version"
           test "$xcode_version" = $'Xcode 26.6\nBuild version 17F113'
           swift --version
+          cmake --version
+          ninja --version
           cmp Package.resolved iOS/CloudSSHMobile.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
       - name: Test the release tools and Swift package
         shell: bash
         run: |
           bash -n scripts/build-ios-ipa.sh
           python3 -m unittest discover -s scripts -p 'test_*.py'
-          swift run --only-use-versions-from-resolved-file MobileChecks
+          ssh_fixture="$RUNNER_TEMP/cloudssh-ssh-interop"
+          (cd Tools/SSHKeyboardInterop && go build -mod=readonly -o "$ssh_fixture" .)
+          CLOUDSSH_TEST_SSH_KBD_FIXTURE="$ssh_fixture" swift run --only-use-versions-from-resolved-file MobileChecks
       - name: Ensure the Metal toolchain for SwiftTerm
         shell: bash
         run: |
@@ -60,6 +64,7 @@ jobs:
         env:
           # Scope plugin trust to this one archive command on a runner without release credentials.
           CLOUDSSH_CI_TRUST_LOCKED_PLUGINS: '1'
+          CLOUDSSH_INCLUDE_RDP: '1'
         run: |
           dir="$RUNNER_TEMP/cloudssh-ios"
           if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag ]]; then
@@ -149,5 +154,9 @@ jobs:
             echo "A draft or public release already exists for $tag; refusing to replace it." >&2
             exit 1
           fi
-          gh release create "$tag" --verify-tag --draft --title "CloudSSH iOS $VERSION Beta · 开发预览" \
+          title="CloudSSH iOS $VERSION"
+          if [[ "$VERSION" == 0.* ]]; then
+            title+=" Beta · 开发预览"
+          fi
+          gh release create "$tag" --verify-tag --draft --title "$title" \
             --notes-file release-notes.md "$ipa" cloudssh-altstore.json SHA256SUMS.txt

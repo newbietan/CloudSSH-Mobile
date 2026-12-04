@@ -1,0 +1,10 @@
+SwiftNIO SSH library sources from Apple Inc. and the SwiftNIO project authors.
+Source: https://github.com/apple/swift-nio-ssh/tree/e8de09a26d3d0a6ecf509fe0554bd27a6f9ee3d0
+Upstream version 0.15.2, commit e8de09a26d3d0a6ecf509fe0554bd27a6f9ee3d0.
+Licensed under the Apache License, Version 2.0. See LICENSE.txt.
+
+CloudSSH Mobile uses the NIOSSH library target with its pinned Swift dependencies.
+CloudSSH Mobile modifies these sources for native keyboard-interactive authentication, RSA SHA-2,
+OpenSSH host certificates with raw-key fingerprint verification, and an authenticated OpenSSH keepalive probe.
+RSA uses the _CryptoExtras signing APIs from the same pinned Swift Crypto dependency.
+Local modifications to upstream files are marked in the source.

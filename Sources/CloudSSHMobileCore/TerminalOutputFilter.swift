@@ -2,8 +2,7 @@ import Foundation
 
 /// Text-only terminal renderer boundary. Keep common display/mode controls, but never
 /// deliver terminal control strings to the renderer (OSC, DCS, APC, PM, SOS).
-/// Some renderers support file-backed graphics or clipboard callbacks within those
-/// strings. This preview deliberately has no such renderer capabilities or `trzsz`.
+/// An explicitly armed clipboard request can extract one bounded OSC 52 offer as text.
 public struct TerminalOutputFilter {
     private enum State { case ground, escape, charset, csi, discardCSI, controlString, stringEscape }
     private var state: State = .ground
@@ -11,8 +10,22 @@ public struct TerminalOutputFilter {
     private var parameters: [UInt8] = []
     private var utf8: [UInt8] = []
     private var utf8Remaining = 0
+    private var clipboardArmed = false
+    private var clipboardBytes: [UInt8]?
+    private var clipboardOffer: String?
 
     public init() {}
+
+    public mutating func armClipboardOffer(_ armed: Bool) {
+        clipboardArmed = armed
+        clipboardBytes = nil
+        clipboardOffer = nil
+    }
+
+    public mutating func takeClipboardOffer() -> String? {
+        defer { clipboardOffer = nil }
+        return clipboardOffer
+    }
 
     public mutating func feed(_ data: Data) -> [UInt8] {
         var result: [UInt8] = []
@@ -90,11 +103,15 @@ public struct TerminalOutputFilter {
                 else { state = .discardCSI }
             }
         case .controlString, .stringEscape:
-            // Suppress the entire string across chunks and keep constant memory.
-            if byte == 0x18 || byte == 0x1a || byte == 0x9c || (stringEndsWithBell && byte == 7)
-                || (state == .stringEscape && byte == 0x5c) {
+            if byte == 0x18 || byte == 0x1a {
+                clipboardBytes = nil
+                state = .ground
+            } else if byte == 0x9c || (stringEndsWithBell && byte == 7) || (state == .stringEscape && byte == 0x5c) {
+                finishClipboardOffer()
                 state = .ground
             } else {
+                if state == .stringEscape { clipboardBytes = nil }
+                if byte != 0x1b { captureClipboardByte(byte) }
                 state = byte == 0x1b ? .stringEscape : .controlString
             }
         }
@@ -113,6 +130,31 @@ public struct TerminalOutputFilter {
     private mutating func startControlString(endsWithBell: Bool) {
         stringEndsWithBell = endsWithBell
         state = .controlString
+        clipboardBytes = endsWithBell && clipboardArmed ? [] : nil
+    }
+
+    private mutating func captureClipboardByte(_ byte: UInt8) {
+        guard let count = clipboardBytes?.count else { return }
+        let prefix: [UInt8] = [0x35, 0x32, 0x3b] // 52;
+        guard count < 16 * 1024, (0x20...0x7e).contains(byte),
+              count >= prefix.count || byte == prefix[count] else {
+            clipboardBytes = nil
+            return
+        }
+        clipboardBytes?.append(byte)
+    }
+
+    private mutating func finishClipboardOffer() {
+        defer { clipboardBytes = nil }
+        guard clipboardArmed, let bytes = clipboardBytes, bytes.count > 4 else { return }
+        let fields = String(decoding: bytes, as: UTF8.self).split(separator: ";", maxSplits: 2, omittingEmptySubsequences: false)
+        guard fields.count == 3, fields[0] == "52", fields[1].isEmpty || fields[1] == "c",
+              let decoded = Data(base64Encoded: String(fields[2])), !decoded.isEmpty,
+              let text = String(data: decoded, encoding: .utf8), text.unicodeScalars.allSatisfy({
+                  $0 == "\n" || $0 == "\r" || $0 == "\t" || !CharacterSet.controlCharacters.contains($0)
+              }) else { return }
+        clipboardArmed = false
+        clipboardOffer = text
     }
 
     private static func allowedCSI(_ final: UInt8, parameters: [UInt8]) -> Bool {

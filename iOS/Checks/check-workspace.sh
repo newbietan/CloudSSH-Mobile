@@ -26,7 +26,8 @@ app="$scratch/Workspace.app"
 xcrun --sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios17.0-simulator \
     -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -I "$products" \
     "$root/iOS/Checks/WorkspaceLayoutCheck.swift" "$src/WorkspaceComponents.swift" "$src/CloudServerDirectory.swift" \
-    "$src/SSHConnectionSetup.swift" "$products/CloudSSHMobileCore.o" -o "$app/Workspace"
+    "$src/SSHConnectionSetup.swift" "$src/CloudWindowsProfileView.swift" "$src/TerminalWorkspace.swift" "$src/SnippetLibraryView.swift" \
+    "$src/TerminalThemeView.swift" "$src/TerminalShortcutView.swift" "$products/CloudSSHMobileCore.o" -o "$app/Workspace"
 ditto "$products/CloudSSHMobile.app/Assets.car" "$app/Assets.car"
 for locale in en zh-Hans zh-Hant; do
     mkdir "$app/$locale.lproj"
@@ -57,7 +58,7 @@ capture() {
     sleep 2
     xcrun simctl io "$simulator" screenshot "$shots/$file.png" >/dev/null 2>&1
 }
-for scene in local ssh windows connect; do capture "$scene" "$scene" en; done
+for scene in local ssh ssh-trust windows windows-recent connect interactive two-step ssh-tunnel-edit ssh-ca-edit ssh-status ssh-disconnected mcp-consent mcp-sharing windows-edit sessions; do capture "$scene" "$scene" en; done
 xcrun simctl ui "$simulator" appearance dark
 capture credential credential-dark zh-Hans
 xcrun simctl ui "$simulator" content_size accessibility-medium

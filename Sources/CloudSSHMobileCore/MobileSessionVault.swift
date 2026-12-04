@@ -2,26 +2,30 @@ import CryptoKit
 import Foundation
 import Security
 
-/// No bearer tokens or server credentials. The wrapped key is a Secure Enclave representation, not a scalar.
+/// The wrapped key is a Secure Enclave representation. Access refresh data has its own record.
 package struct MobileBindingRecord: Equatable, Sendable {
     let origin: CloudSSHInstanceOrigin
     let accountID: String
     let deviceID: String
     let wrappedKey: Data
+    let usesManagedAccess: Bool
 
-    package init(origin: CloudSSHInstanceOrigin, accountID: String, deviceID: String, wrappedKey: Data) throws {
+    package init(origin: CloudSSHInstanceOrigin, accountID: String, deviceID: String, wrappedKey: Data,
+                 usesManagedAccess: Bool = false) throws {
         guard MobileBase64.decode(accountID, length: 16) != nil, MobileBase64.decode(deviceID, length: 16) != nil,
               (1...2048).contains(wrappedKey.count) else { throw MobileAuthContractError.invalidStoredSession }
         self.origin = origin
         self.accountID = accountID
         self.deviceID = deviceID
         self.wrappedKey = wrappedKey
+        self.usesManagedAccess = usesManagedAccess
     }
 
     package func seal(using installationKey: Data) throws -> Data {
         guard installationKey.count == 32 else { throw MobileAuthContractError.storageUnavailable }
         let payload = try JSONEncoder().encode(Wire(version: 1, origin: origin.value, accountID: accountID,
-                                                    deviceID: deviceID, wrappedKey: wrappedKey))
+                                                    deviceID: deviceID, wrappedKey: wrappedKey,
+                                                    managedAccess: usesManagedAccess ? true : nil))
         guard let combined = try AES.GCM.seal(payload, using: SymmetricKey(data: installationKey),
             authenticating: Self.context).combined else { throw MobileAuthContractError.storageUnavailable }
         return combined
@@ -35,7 +39,8 @@ package struct MobileBindingRecord: Equatable, Sendable {
               let instance = try? CloudSSHInstanceOrigin(wire.origin), instance.value == wire.origin else {
             throw MobileAuthContractError.invalidStoredSession
         }
-        return try Self(origin: instance, accountID: wire.accountID, deviceID: wire.deviceID, wrappedKey: wire.wrappedKey)
+        return try Self(origin: instance, accountID: wire.accountID, deviceID: wire.deviceID, wrappedKey: wire.wrappedKey,
+                        usesManagedAccess: wire.managedAccess == true)
     }
 
     private static let context = Data("cloudssh-mobile-installation-v1".utf8)
@@ -43,6 +48,7 @@ package struct MobileBindingRecord: Equatable, Sendable {
         let version: Int
         let origin, accountID, deviceID: String
         let wrappedKey: Data
+        let managedAccess: Bool?
     }
 }
 
@@ -77,22 +83,45 @@ public struct MobileDeviceSigner: Sendable {
 public struct MobileDeviceIdentity: Sendable, CustomStringConvertible {
     public let instance: CloudSSHInstanceOrigin
     public let deviceID: String
+    public let access: MobileAccessSession?
     fileprivate let signer: MobileDeviceSigner
     public var description: String { "MobileDeviceIdentity(<redacted>)" }
 
-    public init(instance: CloudSSHInstanceOrigin, deviceID: String, signer: MobileDeviceSigner) throws {
-        guard MobileBase64.decode(deviceID, length: 16) != nil else { throw MobileAuthContractError.invalidStoredSession }
+    public init(instance: CloudSSHInstanceOrigin, deviceID: String, signer: MobileDeviceSigner, access: MobileAccessSession? = nil) throws {
+        guard MobileBase64.decode(deviceID, length: 16) != nil, access.map({ $0.instance == instance }) ?? true else {
+            throw MobileAuthContractError.invalidStoredSession
+        }
         self.instance = instance
         self.deviceID = deviceID
         self.signer = signer
+        self.access = access
     }
 
     func authorization(method: String, target: String, body: Data) throws -> String {
+        "CloudSSH-Device " + (try proof(method: method, target: target, body: body))
+    }
+
+    func proof(method: String, target: String, body: Data) throws -> String {
         let nonce = try MobileBase64.randomToken(count: 16)
         let now = Int64(Date().timeIntervalSince1970 * 1000)
         let input = try MobileRequestProof.signingInput(instance: instance, method: method, target: target,
                                                         deviceID: deviceID, nowMS: now, nonce: nonce, body: body)
-        return "CloudSSH-Device \(deviceID).\(now).\(nonce).\(try signer.sign(input))"
+        return "\(deviceID).\(now).\(nonce).\(try signer.sign(input))"
+    }
+
+    func authenticate(_ input: URLRequest, target: String, body: Data) async throws -> URLRequest {
+        guard let url = input.url?.absoluteString, let method = input.httpMethod,
+              url == instance.value + target || url == "wss" + instance.value.dropFirst(5) + target else {
+            throw MobileCloudError.invalidResponse
+        }
+        var request = input
+        if let access {
+            request.setValue("Bearer " + (try await access.bearer()), forHTTPHeaderField: "Authorization")
+            request.setValue(try proof(method: method, target: target, body: body), forHTTPHeaderField: "X-CloudSSH-Device")
+        } else {
+            request.setValue(try authorization(method: method, target: target, body: body), forHTTPHeaderField: "Authorization")
+        }
+        return request
     }
 }
 
@@ -106,14 +135,15 @@ public struct MobileDeviceSession: Sendable, CustomStringConvertible {
 
     public init(identity: MobileDeviceIdentity, accountID: String) throws {
         record = try MobileBindingRecord(origin: identity.instance, accountID: accountID,
-                                         deviceID: identity.deviceID, wrappedKey: identity.signer.wrappedKey)
+                                         deviceID: identity.deviceID, wrappedKey: identity.signer.wrappedKey,
+                                         usesManagedAccess: identity.access != nil)
         self.identity = identity
     }
 
-    fileprivate init(record: MobileBindingRecord) throws {
+    fileprivate init(record: MobileBindingRecord, access: MobileAccessSession?) throws {
         self.record = record
         identity = try MobileDeviceIdentity(instance: record.origin, deviceID: record.deviceID,
-                                             signer: MobileDeviceSigner(wrappedKey: record.wrappedKey))
+                                             signer: MobileDeviceSigner(wrappedKey: record.wrappedKey), access: access)
     }
 }
 
@@ -132,11 +162,14 @@ public struct MobileSessionVault {
         let status = SecItemCopyMatching(query as CFDictionary, &result)
         if status == errSecItemNotFound { return nil }
         guard status == errSecSuccess, let data = result as? Data else { throw MobileAuthContractError.storageUnavailable }
-        return try MobileDeviceSession(record: MobileBindingRecord.open(data, using: key))
+        let record = try MobileBindingRecord.open(data, using: key)
+        let access = record.usesManagedAccess ? try MobileAccessSession(instance: record.origin,
+            persistence: makeAccessPersistence(instance: record.origin, deviceID: record.deviceID, key: key)) : nil
+        return try MobileDeviceSession(record: record, access: access)
     }
 
     /// Caller owns the in-memory pairing generation. Never replace a live installation implicitly.
-    public func saveNew(_ session: MobileDeviceSession) throws {
+    public func saveNew(_ session: MobileDeviceSession, beforeCommit: () throws -> Void) async throws {
         guard try load() == nil else { throw MobileAuthContractError.staleSession }
         let key = SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
         let sealed = try session.record.seal(using: key)
@@ -144,6 +177,17 @@ public struct MobileSessionVault {
         // writing the new install key so a crash cannot make the old record appear current.
         try Self.removeItem()
         try writeInstallKey(key)
+        do {
+            if let access = session.identity.access {
+                try await access.enablePersistence(makeAccessPersistence(instance: session.instance, deviceID: session.deviceID, key: key))
+            }
+            try Task.checkCancellation()
+            try beforeCommit()
+            guard try readInstallKey() == key else { throw MobileAuthContractError.staleSession }
+        } catch {
+            if (try? readInstallKey()) == key { try? remove() }
+            throw error
+        }
         let attributes = Self.item.merging([
             kSecValueData as String: sealed,
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
@@ -162,6 +206,17 @@ public struct MobileSessionVault {
         catch { keyCleared = false }
         do { try Self.removeItem() }
         catch { if !keyCleared { throw MobileAuthContractError.storageUnavailable } }
+        if let folder = try? installFile().deletingLastPathComponent().appendingPathComponent("access", isDirectory: true) {
+            try? FileManager.default.removeItem(at: folder)
+        }
+    }
+
+    private func makeAccessPersistence(instance: CloudSSHInstanceOrigin, deviceID: String, key: Data) throws -> MobileAccessPersistence {
+        let installationFile = try installFile()
+        let location = installationFile.deletingLastPathComponent().appendingPathComponent("access", isDirectory: true)
+            .appendingPathComponent(deviceID, isDirectory: false)
+        return MobileAccessPersistence(instance: instance, deviceID: deviceID, key: key, location: location,
+                                       installationFile: installationFile)
     }
 
     private func installFile() throws -> URL {

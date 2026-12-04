@@ -1,0 +1,5 @@
+module CloudSSHRDPShim {
+    header "CloudSSHRDP.h"
+    header "CloudSSHPeer.h"
+    export *
+}
