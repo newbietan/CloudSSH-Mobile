@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+case "${TRZSZ_SPIKE_SDK:?}" in
+  iphonesimulator) target='arm64-apple-ios17.0-simulator' ;;
+  iphoneos) target='arm64-apple-ios17.0' ;;
+  *) exit 2;;
+esac
+exec xcrun --sdk "$TRZSZ_SPIKE_SDK" clang -target "$target" -isysroot "$(xcrun --sdk "$TRZSZ_SPIKE_SDK" --show-sdk-path)" "$@"

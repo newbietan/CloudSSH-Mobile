@@ -5,8 +5,10 @@ import NIOCore
 // subsystem messages (not the Web client's JSON protocol).
 enum SFTPMessage: UInt8 {
     case initialize = 1, version = 2
-    case open = 3, close = 4, read = 5, fstat = 8, opendir = 11, readdir = 12, realpath = 16, stat = 17
+    case open = 3, close = 4, read = 5, write = 6, lstat = 7, fstat = 8, fsetstat = 10
+    case opendir = 11, readdir = 12, remove = 13, mkdir = 14, rmdir = 15, realpath = 16, stat = 17, rename = 18
     case status = 101, handle = 102, data = 103, name = 104, attrs = 105
+    case extended = 200
 }
 
 struct SFTPReply: Sendable {
@@ -88,6 +90,7 @@ struct SFTPReply: Sendable {
         case 0, 1: .invalidResponse
         case 2: .notFound
         case 3: .permissionDenied
+        case 11: .alreadyExists
         default: .remoteFailure
         }
     }
@@ -148,7 +151,8 @@ extension ByteBuffer {
         case 0xa000: kind = .symbolicLink
         default: kind = .other
         }
-        return SFTPFileInfo(kind: kind, size: size, modifiedAtSeconds: modifiedAt)
+        return SFTPFileInfo(kind: kind, size: size, modifiedAtSeconds: modifiedAt,
+                            permissions: flags & 4 != 0 ? mode & 0o7777 : nil)
     }
 
     mutating func writeSFTPText(_ value: String) {

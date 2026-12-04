@@ -4,6 +4,8 @@ import UIKit
 
 // Standard controls adopt the system's Liquid Glass. Keep content surfaces opaque.
 let workspaceBackground = Color(uiColor: .systemGroupedBackground)
+let serverAddressPrivacyKey = "cloudssh.servers.hideAddresses"
+let localServerSortKey = "cloudssh.servers.sort"
 
 enum WorkspaceSource: Hashable { case local, cloud }
 
@@ -13,6 +15,34 @@ enum ServerProtocol: Hashable {
     var symbol: String { self == .ssh ? "terminal" : "desktopcomputer" }
     var tint: Color { self == .ssh ? .indigo : .blue }
     var title: LocalizedStringKey { self == .ssh ? "cloud.ssh" : "cloud.windows" }
+}
+
+struct ServerProtocolHeader: View {
+    @Binding var kind: ServerProtocol
+    @ScaledMetric(relativeTo: .subheadline) private var pickerWidth = 172.0
+
+    var body: some View {
+        let title = Text(kind == .windows ? "rdp.directoryPreview" : kind.title)
+            .font(.headline).accessibilityAddTraits(.isHeader)
+        let selector = Picker("workspace.protocol", selection: $kind) {
+            Text(verbatim: "SSH").tag(ServerProtocol.ssh)
+            Text(verbatim: "Win").accessibilityLabel(Text("rdp.directoryPreview")).tag(ServerProtocol.windows)
+        }
+        .pickerStyle(.segmented)
+        .frame(minHeight: 44)
+        .accessibilityIdentifier("workspace-protocol")
+
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                title.fixedSize(horizontal: true, vertical: false)
+                Spacer(minLength: 0)
+                selector.frame(width: pickerWidth)
+            }
+            VStack(alignment: .leading, spacing: 4) { title; selector }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 6)
+    }
 }
 
 struct ServerWorkspace<Content: View>: View {
@@ -38,25 +68,51 @@ struct ServerWorkspace<Content: View>: View {
     }
 }
 
-struct LocalServerDirectory<Destination: View>: View {
-    let profiles: [LocalServerProfile]
+protocol LocalDirectoryProfile: Identifiable where ID == UUID {
+    var name: String { get }
+    var address: SSHAddress { get }
+    var tags: [String] { get }
+}
+
+extension LocalServerProfile: LocalDirectoryProfile {}
+extension LocalDesktopProfile: LocalDirectoryProfile {}
+
+struct LocalServerDirectory<Profile: LocalDirectoryProfile>: View {
+    let profiles: [Profile]
+    var kind: ServerProtocol = .ssh
     let add: () -> Void
-    let edit: (LocalServerProfile) -> Void
-    let remove: ([UUID]) -> Void
-    @ViewBuilder let destination: (LocalServerProfile) -> Destination
+    let edit: (Profile) -> Void
+    var remove: (([UUID]) -> Void)? = nil
+    var requestRemoval: ((Profile) -> Void)? = nil
+    var duplicate: ((Profile) -> Void)? = nil
+    var lastConnected: (UUID) -> Date? = { _ in nil }
+    var operatingSystem: (Profile) -> ServerOperatingSystem? = { _ in nil }
+    let connect: (Profile) -> Void
     @State private var search = ""
+    @AppStorage(localServerSortKey) private var sorting = Sort.name
+
+    private enum Sort: String { case name, recent }
 
     var body: some View {
         if profiles.isEmpty {
             CenteredPage {
-                WorkspaceHeading(title: Text("workspace.localEmpty"), symbol: "server.rack", detail: Text("profile.empty"), tint: .indigo)
-                Button(action: add) { CenteredActionLabel(title: "profile.add", symbol: "plus") }
+                WorkspaceHeading(title: Text(kind == .ssh ? "workspace.localEmpty" : "cloud.emptyWindows"),
+                                 symbol: kind == .ssh ? "server.rack" : kind.symbol,
+                                 detail: kind == .ssh ? Text("profile.empty") : nil, tint: kind.tint)
+                Button(action: add) { CenteredActionLabel(title: kind == .ssh ? "profile.add" : "rdp.add", symbol: "plus") }
                     .workspaceAction(prominent: true)
             }
         } else {
             let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
             let matches = profiles.filter {
                 query.isEmpty || $0.name.localizedStandardContains(query) || $0.address.displayText.localizedStandardContains(query)
+                    || $0.tags.contains(where: { $0.localizedStandardContains(query) })
+            }
+            .sorted {
+                if sorting == .recent, lastConnected($0.id) != lastConnected($1.id) {
+                    return (lastConnected($0.id) ?? .distantPast) > (lastConnected($1.id) ?? .distantPast)
+                }
+                return $0.name.localizedStandardCompare($1.name) == .orderedAscending
             }
             List {
                 Section {
@@ -64,18 +120,42 @@ struct LocalServerDirectory<Destination: View>: View {
                         ContentUnavailableView.search(text: query).listRowBackground(Color.clear)
                     }
                     ForEach(matches) { profile in
-                        NavigationLink {
-                            destination(profile)
-                        } label: {
-                            ServerDirectoryRow(kind: .ssh, name: profile.name, address: profile.address.displayText)
+                        Button { connect(profile) } label: {
+                            HStack {
+                                ServerDirectoryRow(kind: kind, name: profile.name, address: profile.address.displayText,
+                                                   tags: profile.tags, lastConnected: lastConnected(profile.id),
+                                                   operatingSystem: operatingSystem(profile))
+                                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                            }
                         }
+                        .buttonStyle(.plain)
                         .contextMenu {
                             Button("profile.edit", systemImage: "pencil") { edit(profile) }
+                            if let duplicate {
+                                Button("profile.duplicate", systemImage: "plus.square.on.square") { duplicate(profile) }
+                            }
+                            if let requestRemoval {
+                                Button("common.delete", systemImage: "trash", role: .destructive) { requestRemoval(profile) }
+                            }
                         }
                     }
-                    .onDelete { indices in remove(indices.map { matches[$0].id }) }
+                    .onDelete(perform: remove.map { removeProfiles in
+                        { offsets in
+                            let ids = offsets.map { matches[$0].id }
+                            removeProfiles(ids)
+                        }
+                    })
                 } header: {
-                    Text("cloud.ssh").accessibilityAddTraits(.isHeader)
+                    HStack {
+                        Spacer()
+                        Menu {
+                            Picker("profile.sort", selection: $sorting) {
+                                Text("profile.name").tag(Sort.name)
+                                Text("profile.sortRecent").tag(Sort.recent)
+                            }
+                        } label: { Label("profile.sort", systemImage: "arrow.up.arrow.down") }
+                            .textCase(nil)
+                    }
                 } footer: {
                     Text("workspace.localNote")
                 }
@@ -93,29 +173,57 @@ struct ServerDirectoryRow: View {
     let address: String?
     var tags: [String] = []
     var note: LocalizedStringKey?
+    var lastConnected: Date? = nil
+    var operatingSystem: ServerOperatingSystem? = nil
+    @Environment(\.locale) private var locale
+    @AppStorage(serverAddressPrivacyKey) private var hideAddresses = false
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            WorkspaceGlyph(symbol: kind.symbol, tint: kind.tint, size: 38)
-            VStack(alignment: .leading, spacing: 4) {
+        HStack(alignment: .top, spacing: 8) {
+            if let system = kind == .windows ? .windows : operatingSystem {
+                Image("ServerOS-" + system.iconName)
+                    .renderingMode(.original)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 22, height: 22)
+                    .frame(width: 32, height: 32)
+                    .background(.background, in: .rect(cornerRadius: 8))
+                    .accessibilityHidden(true)
+            } else {
+                WorkspaceGlyph(symbol: kind.symbol, tint: kind.tint, size: 32)
+            }
+            VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: name).font(.headline).foregroundStyle(.primary)
-                if let address {
+                if let address, !hideAddresses {
                     Text(verbatim: address).font(.footnote.monospaced()).foregroundStyle(.secondary)
                 }
                 if !tags.isEmpty {
-                    Label { Text(verbatim: tags.joined(separator: " · ")) } icon: { Image(systemName: "tag") }
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    metadata(Text(verbatim: tags.joined(separator: " · ")), symbol: "tag")
                 }
                 if let note {
                     Text(note).font(.caption).foregroundStyle(.secondary)
                 }
+                if let lastConnected {
+                    let timestamp = lastConnected.formatted(.dateTime.year().month().day().hour().minute().locale(locale))
+                    metadata(Text("profile.lastConnected \(timestamp)"), symbol: "clock")
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.vertical, 4)
-        .frame(minHeight: 46, alignment: .center)
+        .padding(.vertical, 2)
+        .frame(minHeight: 44, alignment: .center)
         .accessibilityElement(children: .combine)
+    }
+
+    private func metadata(_ text: Text, symbol: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 4) {
+            Image(systemName: symbol)
+                .imageScale(.small)
+                .accessibilityHidden(true)
+            text
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
     }
 }
 

@@ -30,6 +30,15 @@ args=(archive -project iOS/CloudSSHMobile.xcodeproj -scheme CloudSSHMobile
 if [[ "${CLOUDSSH_CI_TRUST_LOCKED_PLUGINS:-0}" == 1 ]]; then
   args+=(-skipPackagePluginValidation)
 fi
+rdp_framework=''
+if [[ "${CLOUDSSH_INCLUDE_RDP:-0}" == 1 ]]; then
+  bash scripts/package-ios-rdp.sh
+  rdp_framework="${CLOUDSSH_RDP_BUILD_ROOT:-"$PWD/DerivedData/freerdp-static"}/CloudRDPEngine.xcframework"
+  rdp_slice="$rdp_framework/ios-arm64"
+  [[ -f "$rdp_slice/Headers/module.modulemap" && -f "$rdp_slice/libCloudSSHRDPShim.a" ]] || fail 'missing iOS RDP engine'
+  args+=("CLOUDSSH_RDP_SWIFT_INCLUDES=\"$rdp_slice/Headers\""
+    "CLOUDSSH_RDP_LINK_FLAGS=\"$rdp_slice/libCloudSSHRDPShim.a\" -lc++ -lz -framework Foundation -framework CoreFoundation")
+fi
 xcodebuild -version
 xcodebuild "${args[@]}" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY='' DEVELOPMENT_TEAM='' PROVISIONING_PROFILE_SPECIFIER=''
@@ -89,6 +98,11 @@ ditto "$app" "$staged"
 licenses="$staged/CloudSSH-Licenses"
 mkdir "$licenses"
 cp LICENSE NOTICE "$licenses/"
+mkdir "$licenses/swift-nio-ssh"
+cp Vendor/swift-nio-ssh/LICENSE.txt Vendor/swift-nio-ssh/NOTICE "$licenses/swift-nio-ssh/"
+if [[ -n "$rdp_framework" ]]; then
+  cp "$rdp_framework"/Licenses/* "$licenses/"
+fi
 packages=("$work/SourcePackages/checkouts/"*)
 [[ ${#packages[@]} -gt 0 ]] || fail 'no locked dependency checkouts for license attribution'
 for package in "${packages[@]}"; do

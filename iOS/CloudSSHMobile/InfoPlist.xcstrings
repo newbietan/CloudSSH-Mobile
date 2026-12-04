@@ -78,19 +78,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connect directly to the SSH server you choose on your local network."
+            "value" : "Connect to the SSH server or Windows desktop you choose on your local network."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "直接连接你选择的局域网 SSH 服务器。"
+            "value" : "连接你选择的局域网 SSH 服务器或 Windows 桌面。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "直接連線至你選擇的區域網路 SSH 伺服器。"
+            "value" : "連線至你選擇的區域網路 SSH 伺服器或 Windows 桌面。"
           }
         }
       }

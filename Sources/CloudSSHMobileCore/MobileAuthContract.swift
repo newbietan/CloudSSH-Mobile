@@ -42,17 +42,22 @@ enum MobileBase64 {
 public struct MobilePairingInvite: Sendable, CustomStringConvertible {
     public static let link = "org.cloudssh.mobile.development://pair/v1"
     public let instance: CloudSSHInstanceOrigin
+    public let usesManagedAccess: Bool
     let code: String
     public var description: String { "MobilePairingInvite(<redacted>)" }
 
     public init(_ text: String) throws {
         guard text.utf8.count <= 850, text.hasPrefix(Self.link + "?"), !text.contains("#"),
-              let url = URLComponents(string: text), let fields = url.queryItems, fields.count == 2,
+              let url = URLComponents(string: text), let fields = url.queryItems,
+              Set(fields.map(\.name)) == (fields.count == 2 ? ["origin", "code"] : ["origin", "code", "access"]),
+              Set(fields.map(\.name)).count == fields.count,
+              fields.count == 2 || fields.first(where: { $0.name == "access" })?.value == "managed-oauth",
               let originText = fields.first(where: { $0.name == "origin" })?.value,
               let origin = try? CloudSSHInstanceOrigin(originText), origin.value == originText,
               let code = fields.first(where: { $0.name == "code" })?.value,
               MobileBase64.decode(code, length: 32) != nil else { throw MobileAuthContractError.invalidPairing }
         instance = origin
+        usesManagedAccess = fields.count == 3
         self.code = code
     }
 

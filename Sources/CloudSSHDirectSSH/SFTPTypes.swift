@@ -4,6 +4,7 @@ public enum DirectSFTPError: Error, Equatable, Sendable {
     case sshNotReady, alreadyOpen, busy, closed, subsystemRejected, timedOut
     case invalidResponse, unsupportedVersion, invalidPath, notFound, permissionDenied, remoteFailure
     case unsupportedFile, tooLarge, fileChanged, localIO
+    case alreadyExists, checksumMismatch, unsupportedReplacement, deletionLimit, binaryFile, unsupportedEncoding
 }
 
 /// An absolute SFTP v3 path. Keep exact UTF-8 spelling; Swift's default String equality
@@ -35,7 +36,7 @@ public struct SFTPPath: Hashable, Sendable {
         return try? SFTPPath(slash == bytes.startIndex ? "/" : String(decoding: bytes[..<slash], as: UTF8.self))
     }
 
-    func child(_ component: String) throws -> Self {
+    public func child(_ component: String) throws -> Self {
         guard Self.safeComponent(component) else { throw DirectSFTPError.invalidPath }
         return try Self(value == "/" ? "/" + component : value + "/" + component)
     }
@@ -58,6 +59,7 @@ public struct SFTPFileInfo: Equatable, Sendable {
     public let size: UInt64?
     /// SFTP v3 modification time in Unix seconds, when provided by the server.
     public let modifiedAtSeconds: UInt32?
+    let permissions: UInt32?
 }
 
 public struct SFTPDirectoryEntry: Identifiable, Equatable, Sendable {
@@ -75,4 +77,17 @@ public struct SFTPDirectory: Equatable, Sendable {
 public struct SFTPDownloadProgress: Equatable, Sendable {
     public let receivedBytes: UInt64
     public let totalBytes: UInt64?
+}
+
+public enum SFTPUploadPolicy: Sendable {
+    case create
+    case replace(existing: SFTPFileInfo)
+    case resume(existing: SFTPFileInfo)
+}
+
+public struct SFTPUploadProgress: Equatable, Sendable {
+    public enum Stage: Equatable, Sendable { case checkingPrefix, writing, verifying }
+    public let stage: Stage
+    public let processedBytes: UInt64
+    public let totalBytes: UInt64
 }

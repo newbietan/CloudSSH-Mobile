@@ -1,24 +1,24 @@
 # CloudSSH｜本机直连优先的移动客户端
 
-**状态：iPhone 开发预览。** 旧版本的本机 SSH 和 SFTP 下载已在 iPhone 验收；当前候选接通网页扫码绑定、逐设备撤销、云档案读取及名称/标签同步，仍待 SideStore 真机验收。功能对齐基线为 CloudSSH `2.13.2`（`f0e4afe`）；云端配对需要 [CloudSSH Worker v2.14.0](https://github.com/newbietan/CloudSSH/commit/6b5292668cb2590185fbb9854a78d7e885f81590) 和 `v5` 迁移。
+**CloudSSH iOS v1.0.0** 支持本机 SSH、SFTP 和已配对的 CloudSSH 云端目录。基础配对需要 CloudSSH Worker v2.14.0 和 `v5` 迁移。云端 SSH 全目录搜索及最近连接同步需要 v2.14.2。[v1.0.0 说明](docs/releases/ios-v1.0.0.md)记录功能与配套要求。
 
 ## 下载与安装
 
-从 [CloudSSH-Mobile Releases](https://github.com/newbietan/CloudSSH-Mobile/releases) 获取通过验收的 iPhone Beta（工程最低 iOS 17.0）。我们提供未签名 IPA，用户用自己的免费 Apple 账号在 SideStore 重签，不需要 Xcode、TestFlight 或付费开发者账号。暂无公开版时，候选只放 CI artifact 和草稿，不进入 SideStore 订阅源。
+已公开的 iPhone 版本可从 [CloudSSH-Mobile Releases](https://github.com/newbietan/CloudSSH-Mobile/releases) 获取。工程最低支持 iOS 17.0。用自己的 Apple 账号在 SideStore 重签未签名 IPA，即可侧载。验收中的候选通过 CI 产物和 GitHub 草稿提供。
 
 - [SideStore 安装、更新与续签](docs/11-ios-sideload.md)
 - [构建、草稿发布与真机验收](docs/10-ios-release.md)
 
-当前实现本机直连 SSH、SFTP 浏览与下载，不支持 SFTP 上传、原生 RDP 或站点级 Cloudflare Access。更多能力是路线目标，不是当前 Beta 的功能。
+SSH 支持多会话、最多三跳、键盘交互、RSA-SHA2、OpenSSH 用户和主机证书。SFTP 支持双向传输和文件编辑。App 提供命令片段、两套终端主题和快捷键。原生 RDP 通过 Windows 预览入口提供。云端档案写入、Tunnel 和 Windows Connector 取决于实例的 Worker 能力。
 
 ## 核心决策
 
 | 问题 | 新方案 |
 | --- | --- |
-| 手机怎么连自己的服务器？ | **默认由手机执行连接。** 公网、局域网、VPN、跳板和已配置的 Tunnel 由端侧发起，SSH 终端、SFTP、终端内传输都不绕 CloudSSH Worker。不通时说明原因，不暗中改走中继。RDP 也优先采用手机可用的直连、Tunnel 或已配置的 WebRTC 连接器。 |
-| CloudSSH 还负责什么？ | 保留原有网页登录，给 App 通过一次性二维码绑定设备；绑定后允许访问同账号的服务器/主题/片段等，连接时自动取得需要的凭据；一次性分享、审计、外部 MCP、Windows 连接器信令和 Agent 后台记忆继续由服务端负责。 |
-| 怎样读取保存的凭据？ | **绑定时一次授权，连接不重复确认。** 连接对应档案时再加密交付所需的保存凭据，不放进列表或持久缓存。未绑定也能使用本机档案，并选择在本机钥匙串保存密码。 |
-| 什么叫首版完整？ | iOS 先做。开发分阶段，可先有内部技术预览；首个宣称完整的 iOS 版本，以 [功能对齐清单](docs/06-capability-parity.md) 逐项验收，不能只做 SSH/SFTP 就算完成。体验可按原生交互重新设计，不要求照搬网页。 |
+| 手机怎么连自己的服务器？ | **默认由手机执行连接。** 公网、局域网、VPN、跳板和已配置的 Tunnel 由端侧发起，SSH 终端与 SFTP 由手机连接目标。连接中断时提供原因和恢复入口。RDP 也优先采用手机可用的直连、Tunnel 或已配置的 WebRTC 连接器。 |
+| CloudSSH 还负责什么？ | 保留原有网页登录，给 App 通过一次性二维码绑定设备；绑定后允许访问同账号的服务器和片段等，连接时自动取得需要的凭据；一次性 SSH 分享、审计、MCP、Connector 安装和完整 Agent 通过 Web 使用。 |
+| 怎样读取保存的凭据？ | **绑定时一次授权。** 云端凭据在连接对应档案时加密交付。本机档案可在未绑定时使用，已填写的密码随档案保存到设备钥匙串。 |
+| 什么叫首版完整？ | 以 [已确认的 v1.0.0 功能范围](docs/06-capability-parity.md) 为准，集中验证配对、目录、SSH、终端、SFTP 和失败恢复。 |
 | Android 如何接续？ | 复用协议、测试向量和通过兼容性验证的底层库；UI、扫码与设备密钥、系统文件与权限按平台设计，不为 UI 复用牺牲终端/桌面体验。 |
 
 ## 文档

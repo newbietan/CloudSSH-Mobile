@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @main
 struct CloudSSHMobileApp: App {
@@ -8,14 +9,45 @@ struct CloudSSHMobileApp: App {
     var body: some Scene {
         WindowGroup {
             MobileHomeView()
-                .overlay {
-                    if obscured {
-                        LaunchCover(loading: false)
-                    }
-                }
-                .onChange(of: scenePhase) { _, phase in
+                .background(PrivacyWindowAnchor(obscured: obscured).allowsHitTesting(false))
+                .onChange(of: scenePhase, initial: true) { _, phase in
                     obscured = phase != .active
                 }
+        }
+    }
+}
+
+private struct PrivacyWindowAnchor: UIViewRepresentable {
+    let obscured: Bool
+
+    func makeUIView(context: Context) -> Anchor { Anchor() }
+    func updateUIView(_ view: Anchor, context: Context) { view.obscured = obscured }
+
+    final class Anchor: UIView {
+        var obscured = false { didSet { refresh() } }
+        private var cover: UIWindow?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            refresh()
+        }
+
+        private func refresh() {
+            guard obscured, let scene = window?.windowScene else {
+                cover?.isHidden = true
+                if window == nil { cover = nil }
+                return
+            }
+            if cover?.windowScene !== scene {
+                cover?.isHidden = true
+                let cover = UIWindow(windowScene: scene)
+                cover.windowLevel = .alert + 1
+                cover.isUserInteractionEnabled = false
+                cover.accessibilityElementsHidden = true
+                cover.rootViewController = UIHostingController(rootView: LaunchCover(loading: false))
+                self.cover = cover
+            }
+            cover?.isHidden = false
         }
     }
 }

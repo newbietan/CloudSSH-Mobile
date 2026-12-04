@@ -11,14 +11,15 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-nio.git", exact: "2.94.0"),
-        .package(url: "https://github.com/apple/swift-nio-ssh.git", exact: "0.15.2"),
+        .package(path: "Vendor/swift-nio-ssh"),
         .package(url: "https://github.com/apple/swift-crypto.git", exact: "3.15.1"),
         .package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.19.0"),
     ],
     targets: [
         .target(name: "CloudSSHMobileCore"),
+        .target(name: "COpenSSHKeyKDF", cSettings: [.headerSearchPath("compat"), .headerSearchPath("vendor")]),
         .target(name: "CloudSSHDirectSSH", dependencies: [
-            "CloudSSHMobileCore",
+            "CloudSSHMobileCore", "COpenSSHKeyKDF",
             .product(name: "NIOCore", package: "swift-nio"),
             .product(name: "NIOPosix", package: "swift-nio"),
             .product(name: "NIOSSH", package: "swift-nio-ssh"),

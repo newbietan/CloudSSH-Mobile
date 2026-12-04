@@ -22,6 +22,25 @@
 		A0000000000000000000002B /* WorkspaceComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000002A /* WorkspaceComponents.swift */; };
 		A0000000000000000000002D /* CloudServerDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000002C /* CloudServerDirectory.swift */; };
 		A0000000000000000000002F /* SSHConnectionSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000002E /* SSHConnectionSetup.swift */; };
+		A00000000000000000000032 /* TerminalWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000031 /* TerminalWorkspace.swift */; };
+		A00000000000000000000034 /* SnippetLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000033 /* SnippetLibraryView.swift */; };
+		A00000000000000000000036 /* CloudServiceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000035 /* CloudServiceViews.swift */; };
+		A00000000000000000000038 /* CloudServices.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000037 /* CloudServices.xcstrings */; };
+		A0000000000000000000003A /* ShareRecipientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000039 /* ShareRecipientView.swift */; };
+		A0000000000000000000003C /* TerminalThemeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000003B /* TerminalThemeView.swift */; };
+		A0000000000000000000003E /* TerminalThemes.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000003D /* TerminalThemes.xcstrings */; };
+		A00000000000000000000040 /* TerminalShortcutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000003F /* TerminalShortcutView.swift */; };
+		A00000000000000000000042 /* RDPDirectSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000041 /* RDPDirectSurface.swift */; };
+		A00000000000000000000044 /* CloudRemoteDesktopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000043 /* CloudRemoteDesktopView.swift */; };
+		A00000000000000000000046 /* TerminalAnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000045 /* TerminalAnalysisView.swift */; };
+		A00000000000000000000048 /* CloudMemoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000047 /* CloudMemoryView.swift */; };
+		A0000000000000000000004A /* CloudMemory.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000049 /* CloudMemory.xcstrings */; };
+		A0000000000000000000004C /* TerminalFileTransferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000004B /* TerminalFileTransferView.swift */; };
+		A0000000000000000000004E /* SSHHostTrustView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000004D /* SSHHostTrustView.swift */; };
+		A00000000000000000000050 /* RDPWebSocketTunnel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000004F /* RDPWebSocketTunnel.swift */; };
+		A00000000000000000000052 /* RDPPeerConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000051 /* RDPPeerConnection.swift */; };
+		A00000000000000000000054 /* CloudWindowsProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000053 /* CloudWindowsProfileView.swift */; };
+		A00000000000000000000056 /* SSHKeyboardInteractiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000055 /* SSHKeyboardInteractiveView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -40,6 +59,25 @@
 		A0000000000000000000002A /* WorkspaceComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceComponents.swift; sourceTree = "<group>"; };
 		A0000000000000000000002C /* CloudServerDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudServerDirectory.swift; sourceTree = "<group>"; };
 		A0000000000000000000002E /* SSHConnectionSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHConnectionSetup.swift; sourceTree = "<group>"; };
+		A00000000000000000000031 /* TerminalWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalWorkspace.swift; sourceTree = "<group>"; };
+		A00000000000000000000033 /* SnippetLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnippetLibraryView.swift; sourceTree = "<group>"; };
+		A00000000000000000000035 /* CloudServiceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudServiceViews.swift; sourceTree = "<group>"; };
+		A00000000000000000000037 /* CloudServices.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = CloudServices.xcstrings; sourceTree = "<group>"; };
+		A00000000000000000000039 /* ShareRecipientView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareRecipientView.swift; sourceTree = "<group>"; };
+		A0000000000000000000003B /* TerminalThemeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalThemeView.swift; sourceTree = "<group>"; };
+		A0000000000000000000003D /* TerminalThemes.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = TerminalThemes.xcstrings; sourceTree = "<group>"; };
+		A0000000000000000000003F /* TerminalShortcutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalShortcutView.swift; sourceTree = "<group>"; };
+		A00000000000000000000041 /* RDPDirectSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RDPDirectSurface.swift; path = ../RDP/RDPDirectSurface.swift; sourceTree = "<group>"; };
+		A00000000000000000000043 /* CloudRemoteDesktopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudRemoteDesktopView.swift; sourceTree = "<group>"; };
+		A00000000000000000000045 /* TerminalAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalAnalysisView.swift; sourceTree = "<group>"; };
+		A00000000000000000000047 /* CloudMemoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudMemoryView.swift; sourceTree = "<group>"; };
+		A00000000000000000000049 /* CloudMemory.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = CloudMemory.xcstrings; sourceTree = "<group>"; };
+		A0000000000000000000004B /* TerminalFileTransferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalFileTransferView.swift; sourceTree = "<group>"; };
+		A0000000000000000000004D /* SSHHostTrustView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHHostTrustView.swift; sourceTree = "<group>"; };
+		A0000000000000000000004F /* RDPWebSocketTunnel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RDPWebSocketTunnel.swift; sourceTree = "<group>"; };
+		A00000000000000000000051 /* RDPPeerConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RDPPeerConnection.swift; sourceTree = "<group>"; };
+		A00000000000000000000053 /* CloudWindowsProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudWindowsProfileView.swift; sourceTree = "<group>"; };
+		A00000000000000000000055 /* SSHKeyboardInteractiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHKeyboardInteractiveView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -89,6 +127,25 @@
 				A0000000000000000000002A /* WorkspaceComponents.swift */,
 				A0000000000000000000002C /* CloudServerDirectory.swift */,
 				A0000000000000000000002E /* SSHConnectionSetup.swift */,
+				A00000000000000000000031 /* TerminalWorkspace.swift */,
+				A00000000000000000000033 /* SnippetLibraryView.swift */,
+				A00000000000000000000035 /* CloudServiceViews.swift */,
+				A00000000000000000000037 /* CloudServices.xcstrings */,
+				A00000000000000000000039 /* ShareRecipientView.swift */,
+				A0000000000000000000003B /* TerminalThemeView.swift */,
+				A0000000000000000000003D /* TerminalThemes.xcstrings */,
+				A0000000000000000000003F /* TerminalShortcutView.swift */,
+				A00000000000000000000041 /* RDPDirectSurface.swift */,
+				A00000000000000000000043 /* CloudRemoteDesktopView.swift */,
+				A00000000000000000000045 /* TerminalAnalysisView.swift */,
+				A00000000000000000000047 /* CloudMemoryView.swift */,
+				A00000000000000000000049 /* CloudMemory.xcstrings */,
+				A0000000000000000000004B /* TerminalFileTransferView.swift */,
+				A0000000000000000000004D /* SSHHostTrustView.swift */,
+				A0000000000000000000004F /* RDPWebSocketTunnel.swift */,
+				A00000000000000000000051 /* RDPPeerConnection.swift */,
+				A00000000000000000000053 /* CloudWindowsProfileView.swift */,
+				A00000000000000000000055 /* SSHKeyboardInteractiveView.swift */,
 			);
 			path = CloudSSHMobile;
 			sourceTree = "<group>";
@@ -167,6 +224,9 @@
 				A00000000000000000000021 /* InfoPlist.xcstrings in Resources */,
 				A00000000000000000000027 /* Assets.xcassets in Resources */,
 				A00000000000000000000029 /* LaunchScreen.storyboard in Resources */,
+				A00000000000000000000038 /* CloudServices.xcstrings in Resources */,
+				A0000000000000000000003E /* TerminalThemes.xcstrings in Resources */,
+				A0000000000000000000004A /* CloudMemory.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -185,6 +245,22 @@
 				A0000000000000000000002B /* WorkspaceComponents.swift in Sources */,
 				A0000000000000000000002D /* CloudServerDirectory.swift in Sources */,
 				A0000000000000000000002F /* SSHConnectionSetup.swift in Sources */,
+				A00000000000000000000032 /* TerminalWorkspace.swift in Sources */,
+				A00000000000000000000034 /* SnippetLibraryView.swift in Sources */,
+				A00000000000000000000036 /* CloudServiceViews.swift in Sources */,
+				A0000000000000000000003A /* ShareRecipientView.swift in Sources */,
+				A0000000000000000000003C /* TerminalThemeView.swift in Sources */,
+				A00000000000000000000040 /* TerminalShortcutView.swift in Sources */,
+				A00000000000000000000042 /* RDPDirectSurface.swift in Sources */,
+				A00000000000000000000044 /* CloudRemoteDesktopView.swift in Sources */,
+				A00000000000000000000046 /* TerminalAnalysisView.swift in Sources */,
+				A00000000000000000000048 /* CloudMemoryView.swift in Sources */,
+				A0000000000000000000004C /* TerminalFileTransferView.swift in Sources */,
+				A0000000000000000000004E /* SSHHostTrustView.swift in Sources */,
+				A00000000000000000000050 /* RDPWebSocketTunnel.swift in Sources */,
+				A00000000000000000000052 /* RDPPeerConnection.swift in Sources */,
+				A00000000000000000000054 /* CloudWindowsProfileView.swift in Sources */,
+				A00000000000000000000056 /* SSHKeyboardInteractiveView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
